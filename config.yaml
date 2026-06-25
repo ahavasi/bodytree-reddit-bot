@@ -1,0 +1,76 @@
+# Reddit growth bot — product-agnostic config.
+# All product specifics live here; the .py scripts stay generic so the same
+# engine can serve another product (e.g. LiftLogic) from its own config file.
+# Select a non-default config with:  REDDIT_BOT_CONFIG=path/to/other.yaml
+
+product:
+  key: bodytree
+  name: BodyTree
+  # Public site that articles + reply links point at.
+  site_base: https://bodytree.app
+  # Path (relative to this config's repo root) of the article index the bot
+  # rotates through for own-subreddit posts.
+  content_index: public/exercises/_index.json
+  # Public URL pattern for an article, {slug} substituted from the index.
+  article_url: https://bodytree.app/exercises/{slug}
+  # Brand voice the drafting routine must follow.
+  voice_ref: PRODUCT.md
+  # Knowledge the reply drafts are grounded in. Concepts only — never reproduce
+  # passages from the copyrighted source.
+  knowledge_base: >
+    Overcoming Gravity (Steven Low) — calisthenics strength programming concepts:
+    progression logic, isometric/eccentric work, frequency, prehab. Paraphrase
+    concepts only; never quote the book.
+
+reddit:
+  # The subreddit WE own and post articles to. No approval, full-auto.
+  own_subreddit: bodytree
+  # Subreddits the reply bot scans + answers in. START WITH ONE. Widen only
+  # after replies are well received.
+  target_subreddits:
+    - bodyweightfitness
+  # Listings to scan per target sub.
+  listings: [new, rising]
+  # How many submissions to scan per listing.
+  scan_limit: 40
+
+filter:
+  # A thread must match at least one keyword to be a candidate.
+  keywords:
+    - handstand
+    - planche
+    - front lever
+    - back lever
+    - muscle-up
+    - muscle up
+    - pistol squat
+    - l-sit
+    - l sit
+    - v-sit
+    - manna
+    - false grip
+    - scapular
+  # Skip threads older than this many hours.
+  max_age_hours: 48
+  # Skip threads below this score (avoids dead/removed posts).
+  min_score: 1
+  # Skip threads that already have many comments (we add little late).
+  max_existing_comments: 25
+
+safety:
+  # Only post a drafted reply if the routine's self-scored confidence is >= this.
+  confidence_threshold: 0.8
+  # Hard daily cap on replies posted (across all target subs).
+  max_replies_per_day: 3
+  # Seconds to sleep between posting actions (rate-limit politeness).
+  sleep_between_actions: 90
+  # Skip replying if OUR account is younger than this (days) or below this karma.
+  min_account_age_days: 60
+  min_account_karma: 200
+  # Never include an app/site link in a reply unless the routine flags the thread
+  # as directly on-topic for a specific article. Default: help first, no promo.
+  link_only_when_on_topic: true
+
+article_posting:
+  # Min days between own-subreddit article posts.
+  min_days_between_posts: 7
